@@ -1,0 +1,103 @@
+# See docs/LIMITATIONS.md #3: this file was written to be correct and standard, but
+# `docker compose up` was never executed in the build sandbox (no Docker daemon there).
+# The core services (this app, Postgres, Redis) were verified working via curl/Newman when
+# the equivalent stack was run natively instead; Prometheus/Grafana are new additions on top
+# of that same verified base - see docs/LIMITATIONS.md for exactly what's been tested where.
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: capstone
+      POSTGRES_PASSWORD: capstone_dev_pw
+      POSTGRES_DB: capstone_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U capstone -d capstone_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://capstone:capstone_dev_pw@postgres:5432/capstone_db
+      REDIS_URL: redis://redis:6379/0
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      GROQ_FALLBACK_MODELS: ${GROQ_FALLBACK_MODELS:-}
+      GROQ_REASONING_EFFORT: ${GROQ_REASONING_EFFORT:-low}
+      HYBRID_ALPHA: ${HYBRID_ALPHA:-0.7}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-30}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-fastembed}
+      API_KEY: ${API_KEY:-demo-mentor-key-2026}
+      # Behaviour switches (backend/core/config.py). Defaults preserve the open demo exactly.
+      ORDER_VERIFICATION: ${ORDER_VERIFICATION:-off}
+      INTENT_CLASSIFIER: ${INTENT_CLASSIFIER:-keyword}
+      ESCALATION_MIN_SIMILARITY: ${ESCALATION_MIN_SIMILARITY:-0}
+      REPLY_FACT_CHECK: ${REPLY_FACT_CHECK:-off}
+      RATE_LIMIT_BACKEND: ${RATE_LIMIT_BACKEND:-memory}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      # No curl in the image (docker/Dockerfile only installs libpq-dev/gcc) - urllib avoids
+      # adding a system dependency just for this. GET /api/health (backend/api/health.py)
+      # now does real Postgres/Redis checks, not just "did the process start", so this
+      # healthcheck means something a container orchestrator can actually act on.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      - backend
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+volumes:
+  postgres_data:
+  prometheus_data:
+  grafana_data:

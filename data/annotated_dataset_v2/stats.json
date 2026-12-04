@@ -1,0 +1,64 @@
+{
+  "teacher": "openai/gpt-oss-120b",
+  "answers_generated": 908,
+  "rejected_by_validation": {
+    "ungrounded_number": 14,
+    "expected_hindi_got_other": 1
+  },
+  "after_validation": 893,
+  "near_duplicates_dropped": 3,
+  "final_total": 879,
+  "splits": {
+    "train": 712,
+    "validation": 84,
+    "test": 83
+  },
+  "held_out_report": {
+    "validation": {
+      "kept": 84,
+      "dropped_too_similar_to_train": 5,
+      "mean_nearest_train_similarity": 0.402,
+      "max_nearest_train_similarity": 0.594
+    },
+    "test": {
+      "kept": 83,
+      "dropped_too_similar_to_train": 6,
+      "mean_nearest_train_similarity": 0.385,
+      "max_nearest_train_similarity": 0.59
+    }
+  },
+  "by_intent": {
+    "delay": 157,
+    "general": 73,
+    "refund": 135,
+    "order_status": 104,
+    "policy": 161,
+    "cancellation": 122,
+    "wrong_item": 127
+  },
+  "by_language_style": {
+    "hinglish": 191,
+    "hi": 145,
+    "en": 543
+  },
+  "by_sentiment": {
+    "neutral": 450,
+    "negative": 269,
+    "positive": 160
+  },
+  "by_action_mode": {
+    "order_found": 426,
+    "no_order_needed": 219,
+    "no_order_id": 166,
+    "order_not_found": 41,
+    "lookup_unavailable": 27
+  },
+  "by_difficulty": {
+    "hard": 220,
+    "easy": 408,
+    "medium": 251
+  },
+  "entries_with_warnings": 68,
+  "keyword_classifier_agreement_with_gold_intent": 0.4653,
+  "human_reviewed": 0
+}

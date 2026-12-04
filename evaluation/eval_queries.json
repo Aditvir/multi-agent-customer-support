@@ -1,0 +1,22 @@
+[
+  {"query": "My package is delayed, can I get a refund? My order ID is ORD10007", "expected_intent": "refund", "expected_category": "delay", "expected_keywords": ["delay", "refund", "eligible"]},
+  {"query": "When will my order ORD10012 arrive?", "expected_intent": "order_status", "expected_category": "delay", "expected_keywords": ["status", "delivery"]},
+  {"query": "I want to cancel my order before it ships", "expected_intent": "cancellation", "expected_category": "cancellation", "expected_keywords": ["cancel", "shipped"]},
+  {"query": "I received the wrong size shoes, what do I do?", "expected_intent": "wrong_item", "expected_category": "wrong_item", "expected_keywords": ["wrong", "replacement", "refund"]},
+  {"query": "How long does it take for a refund to reach my bank account?", "expected_intent": "refund", "expected_category": "refund", "expected_keywords": ["refund", "days", "bank"]},
+  {"query": "What languages does your support team work in?", "expected_intent": "policy", "expected_category": "policy", "expected_keywords": ["english", "hindi", "language"]},
+  {"query": "My order was missing an item, only half of it arrived", "expected_intent": "wrong_item", "expected_category": "wrong_item", "expected_keywords": ["missing", "item"]},
+  {"query": "Can I still cancel a cash on delivery order?", "expected_intent": "cancellation", "expected_category": "cancellation", "expected_keywords": ["cancel", "cod", "delivery"]},
+  {"query": "My refund status still shows none after a week, what's going on?", "expected_intent": "refund", "expected_category": "refund", "expected_keywords": ["refund", "days", "bank"]},
+  {"query": "The product I got looks completely different from what I ordered", "expected_intent": "wrong_item", "expected_category": "wrong_item", "expected_keywords": ["described", "wrong"]},
+  {"query": "Is customer support available on weekends?", "expected_intent": "policy", "expected_category": "policy", "expected_keywords": ["support", "hours"]},
+  {"query": "Why is my delivery taking longer than usual this week?", "expected_intent": "delay", "expected_category": "delay", "expected_keywords": ["delay", "sale", "volume"]},
+  {"query": "I want a GST invoice for my last order", "expected_intent": "policy", "expected_category": "policy", "expected_keywords": ["gst", "invoice"]},
+  {"query": "Can I get store credit instead of a bank refund?", "expected_intent": "refund", "expected_category": "refund", "expected_keywords": ["store credit", "refund"]},
+  {"query": "My order ORD10099 shows cancelled but I never cancelled it", "expected_intent": "cancellation", "expected_category": "cancellation", "expected_keywords": ["cancel", "system"]},
+  {"query": "How do I escalate my complaint to a senior agent?", "expected_intent": "policy", "expected_category": "policy", "expected_keywords": ["escalate", "complaint"]},
+  {"query": "The courier attempted delivery but nobody was home, what now?", "expected_intent": "delay", "expected_category": "delay", "expected_keywords": ["address", "redelivery", "attempt"]},
+  {"query": "I got a completely wrong product, not even close to what I ordered", "expected_intent": "wrong_item", "expected_category": "wrong_item", "expected_keywords": ["wrong", "product"]},
+  {"query": "Do premium members get a longer return window?", "expected_intent": "policy", "expected_category": "policy", "expected_keywords": ["loyalty", "return window"]},
+  {"query": "hello, is anyone there?", "expected_intent": "general", "expected_category": null, "expected_keywords": []}
+]

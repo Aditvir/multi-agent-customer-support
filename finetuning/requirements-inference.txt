@@ -1,0 +1,21 @@
+# Dependencies for backend/core/llm_provider.py's LlamaProvider - running the real
+# fine-tuned checkpoint locally on CPU (see finetuning/colab_finetune_llama3.ipynb).
+#
+# Deliberately kept OUT of the main requirements.txt: these are multi-gigabyte packages
+# (torch alone is >1GB) that the live Docker deployment has no need for, since the
+# containerized demo uses GroqProvider, not this one. Adding them to the main requirements
+# file would bloat every `docker compose build` for a capability the container never uses -
+# the exact reasoning already documented for choosing fastembed over sentence-transformers
+# elsewhere in this project (see backend/retrieval/embeddings.py).
+#
+# Install only in your local venv, only if you're actually running LlamaProvider for
+# evaluation runs:
+#   pip install -r finetuning/requirements-inference.txt
+#
+# Versions match what the fine-tuning notebook trained with, for consistency - torch itself
+# is left unpinned since the correct build (CPU vs CUDA) depends on your local machine, and
+# pip's default resolution handles that correctly without a pin.
+torch
+transformers==4.46.3
+peft==0.13.2
+bitsandbytes==0.44.1

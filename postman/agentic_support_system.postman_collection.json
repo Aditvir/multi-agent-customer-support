@@ -1,0 +1,167 @@
+{
+  "info": {
+    "name": "Agentic Customer Support System",
+    "description": "API testing collection for the multi-agent customer support prototype. See docs/API.md for full endpoint documentation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "session_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/health"
+      },
+      "response": []
+    },
+    {
+      "name": "Chat - English order query (grounded response)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"My package is delayed, can I get a refund? My order ID is ORD10007\"\n}"
+        },
+        "url": "{{base_url}}/api/chat"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('Intent is refund', () => pm.expect(body.intent).to.eql('refund'));",
+              "pm.test('Response mentions the order ID', () => pm.expect(body.response).to.include('ORD10007'));",
+              "pm.test('Not escalated', () => pm.expect(body.escalated).to.eql(false));",
+              "pm.collectionVariables.set('session_id', body.session_id);"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Chat - Hindi demo scenario (PPT flagship demo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"मेरा पैकेज देर हो गया है, क्या मुझे रिफंड मिल सकता है? मेरा ऑर्डर ORD10007 है\"\n}"
+        },
+        "url": "{{base_url}}/api/chat"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('Detected language is Hindi', () => pm.expect(body.detected_language).to.eql('hi'));",
+              "pm.test('Response was localized', () => pm.expect(body.response_localized).to.not.eql(body.response));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Chat - Nonexistent order (should not fabricate)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"I want to cancel my order ORD99999\"\n}"
+        },
+        "url": "{{base_url}}/api/chat"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('Action result is null', () => pm.expect(body.action_result).to.eql(null));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Chat - General greeting (should escalate)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"message\": \"hello\"\n}" },
+        "url": "{{base_url}}/api/chat"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('Escalated is true', () => pm.expect(body.escalated).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Chat - Continue existing session",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"actually, can you also check order ORD10012?\",\n  \"session_id\": \"{{session_id}}\"\n}"
+        },
+        "url": "{{base_url}}/api/chat"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('Same session ID returned', () => pm.expect(body.session_id).to.eql(pm.collectionVariables.get('session_id')));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Chat - Validation error (empty message)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"message\": \"\"\n}" },
+        "url": "{{base_url}}/api/chat"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 422', () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    }
+  ]
+}

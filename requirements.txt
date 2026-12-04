@@ -1,0 +1,55 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# Database
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg2-binary==2.9.10
+redis==5.2.1
+
+# LLM / Agents
+anthropic==0.42.0
+openai==3.2.0
+pypdf==6.16.1
+reportlab==5.0.0
+langgraph==0.2.62
+langchain-core==0.3.28
+
+# Retrieval
+qdrant-client==1.12.1
+fastembed==0.5.1
+rank-bm25==0.2.2
+nltk==3.9.1
+scikit-learn==1.9.0
+# scipy/numpy are scikit-learn's own dependencies, not pinned by it beyond a minimum
+# version - left unpinned here, pip re-resolves them fresh on every build against
+# whatever's newest on PyPI that day, which is a real source of intermittent
+# "ResolutionImpossible" build failures as new scipy/numpy releases ship. Pinned to
+# the versions verified to install cleanly together with everything else above.
+scipy==1.18.0
+numpy==2.5.2
+
+# NLP
+langdetect==1.0.9
+vaderSentiment==3.3.2
+deep-translator==1.11.4
+
+# Logging & safety
+structlog==24.4.0
+
+# Monitoring
+prometheus-client==0.21.1
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.25.0
+pytest-cov==6.0.0
+httpx==0.28.1
+fakeredis==2.41.0   # executes the real Lua in the Redis rate-limiter tests
+lupa==2.8           # fakeredis's Lua engine
+
+# Utilities
+python-dotenv==1.0.1

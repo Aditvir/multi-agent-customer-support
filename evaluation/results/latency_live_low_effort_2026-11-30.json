@@ -1,0 +1,49 @@
+{
+  "label": "low",
+  "cases": {
+    "English": {
+      "n_clean": 10,
+      "n_fallback_discarded": 0,
+      "sample_reply": "I’m really sorry you’re having to deal with this delay—it’s understandably frustrating.\n\nBecause your order **ORD10007** is marked as delayed and is eligible for a refund, you can request it directly in the app/website:\n\n1. Go to **Your Orders**.  \n2. Find the delayed order (ORD10007) and select **Problem with an order**.  \n3. Choose **Shipping or delivery issues** → **Shipment is late**.  \n4. Follow the prompts to submit the request for a refund.\n\nOnce submitted, our team will review it and process any applicable refund. If you run into any trouble while completing these steps, please let me know and I’ll gladly help you further.",
+      "mean": 0.98,
+      "p50": 0.95,
+      "p95": 1.47,
+      "max": 1.47,
+      "over_3s": 0,
+      "llm_mean": 0.91,
+      "raw": [
+        0.78,
+        0.82,
+        0.83,
+        0.88,
+        0.91,
+        1.0,
+        1.01,
+        1.02,
+        1.06,
+        1.47
+      ]
+    },
+    "Hindi": {
+      "n_clean": 8,
+      "n_fallback_discarded": 0,
+      "sample_reply": "आपकी असुविधा के लिए मैं बहुत खेद व्यक्त करता/करती हूँ।  \n\nऑर्डर ORD10007 की डिलीवरी अभी भी अपेक्षित तिथि 2026‑08‑10 से विलंबित है और इस ऑर्डर के लिए रिफ़ंड की पात्रता मौजूद है।\n\n**कृपया नीचे दिए गए चरणों का पालन करें:**\n\n1. **48 घंटे की प्रतीक्षा** – यदि डिलीवरी तिथि से अब तक 48 घंटे बीत चुके हैं और अभी तक कोई अपडेट नहीं आया है, तो आप सीधे सहायता ले सकते हैं।  \n2. **रिफ़ंड के लिए रिपोर्ट करें** –  \n   - “Your Orders” में जाएँ।  \n   - अपने ऑर्डर ORD10007 को चुनें।  \n   - “Problem with an order” → “Shipping or delivery issues” → “Shipment is late” चुनें।  \n   - यहाँ आप विलंब की रिपोर्ट कर सकते हैं और रिफ़ंड का अनुरोध कर सकते हैं।  \n\nइस प्रक्रिया के बाद हमारी टीम आपके रिफ़ंड को जल्द से जल्द प्रोसेस करेगी। यदि आपको किसी भी चरण में समस्या आती है, तो कृपया हमें फिर से बताएं, हम आगे सहायता करेंगे।",
+      "mean": 2.9,
+      "p50": 2.8,
+      "p95": 3.26,
+      "max": 3.26,
+      "over_3s": 3,
+      "llm_mean": 1.02,
+      "raw": [
+        2.64,
+        2.7,
+        2.71,
+        2.79,
+        2.82,
+        3.02,
+        3.25,
+        3.26
+      ]
+    }
+  }
+}

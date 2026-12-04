@@ -1,0 +1,3 @@
+postgresql
+redis-server
+libpq-dev

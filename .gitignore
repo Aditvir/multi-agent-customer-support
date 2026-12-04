@@ -1,0 +1,29 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+
+# Secrets: never commit real credentials
+.env
+config/.env
+docker/.env
+
+# Generated or large artifacts (reproducible with the scripts)
+data/qdrant_storage/
+data/lsa_embedder.joblib
+data/annotated_dataset_v2/work/
+finetuning/output/
+evaluation/results/*.json
+!evaluation/results/latency_live_*.json
+
+# Logs and editor/OS files
+*.log
+*.bak
+.DS_Store
+.vscode/
+.idea/

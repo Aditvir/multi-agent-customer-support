@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Customer Support — Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c2530;
+    --ink-soft: #5b6773;
+    --rail: #141a2b;
+    --rail-deep: #0d1220;
+    --rail-line: #262f47;
+    --rail-card: #1a2138;
+    --rail-text: #aab2c5;
+    --paper: #e7ebee;
+    --paper-deep: #d7dee3;
+    --paper-line: #c3ccd2;
+    --stamp: #c81d25;
+    --stamp-deep: #8f1319;
+    --stamp-wash: rgba(200,29,37,0.09);
+    --stamp-glow: rgba(200,29,37,0.35);
+    --cleared: #2f7a5c;
+    --cleared-wash: rgba(47,122,92,0.12);
+    --white: #ffffff;
+    --shadow-soft: 0 1px 2px rgba(20,26,43,0.06), 0 4px 14px rgba(20,26,43,0.05);
+    --shadow-lift: 0 2px 4px rgba(20,26,43,0.08), 0 10px 26px rgba(20,26,43,0.10);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--rail);
+    color: var(--ink);
+    font-family: 'Figtree', system-ui, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  a, button, input, .sample-chip { font-family: inherit; }
+  :focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+
+  /* ---------- HEADER ---------- */
+  .topbar {
+    height: 60px;
+    background: linear-gradient(180deg, #1a2233 0%, var(--ink) 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 22px;
+    gap: 13px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 4px 16px rgba(0,0,0,0.25);
+  }
+
+  .seal {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--stamp);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow: 0 0 0 0 var(--stamp-glow);
+    animation: sealPulse 3.5s ease-in-out infinite;
+  }
+  .seal::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--stamp);
+  }
+  .seal::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px dashed rgba(200,29,37,0.45);
+  }
+  @keyframes sealPulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--stamp-glow); }
+    50% { box-shadow: 0 0 0 5px rgba(200,29,37,0); }
+  }
+
+  .topbar h1 {
+    font-family: 'Figtree', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 17px;
+    color: #f2f0ea;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+
+  .topbar .sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--rail-text);
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rail-text);
+  }
+  .status-dot.online { background: var(--cleared); box-shadow: 0 0 0 3px var(--cleared-wash); }
+  .status-dot.offline { background: var(--stamp); box-shadow: 0 0 0 3px var(--stamp-wash); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    height: calc(100vh - 60px);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* ---------- CHAT PANE ---------- */
+  .chat-pane {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(rgba(28,37,48,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28,37,48,0.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;          /* lets the message list shrink and scroll instead of pushing the input off screen */
+  }
+
+  .messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 30px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .empty-state {
+    margin: auto;
+    text-align: center;
+    max-width: 420px;
+  }
+  .empty-state .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stamp);
+    margin-bottom: 12px;
+  }
+  .empty-state h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 25px;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+  .empty-state p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin: 0 0 24px;
+  }
+  .preview-strip {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .preview-strip .pstage {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: var(--white);
+    border: 1px solid var(--paper-line);
+    display: grid;
+    place-items: center;
+    color: var(--ink-soft);
+    box-shadow: var(--shadow-soft);
+  }
+  .preview-strip .pstage svg { width: 16px; height: 16px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .sample-chip {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px dashed #a9b4bb;
+    padding: 8px 13px;
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  }
+  .sample-chip:nth-child(odd) { transform: rotate(-0.6deg); }
+  .sample-chip:nth-child(even) { transform: rotate(0.6deg); }
+  .sample-chip:hover { border-color: var(--stamp); transform: rotate(0deg) translateY(-2px); box-shadow: var(--shadow-lift); }
+
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .row { display: flex; align-items: flex-end; gap: 10px; animation: riseIn 0.35s ease-out; }
+  .row.customer { justify-content: flex-end; }
+  .row.agent { justify-content: flex-start; }
+
+  .avatar {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .row.agent .avatar {
+    background: var(--ink);
+    color: var(--stamp);
+    border: 1px solid var(--stamp);
+  }
+  .row.customer .avatar {
+    background: var(--paper-deep);
+    color: var(--ink-soft);
+    border: 1px solid var(--paper-line);
+    order: 1;
+  }
+
+  .bubble {
+    max-width: 66%;
+    padding: 13px 16px;
+    font-size: 14px;
+    line-height: 1.58;
+    border-radius: 3px;
+    position: relative;
+  }
+  .row.customer .bubble {
+    background: var(--ink);
+    color: #f0eee8;
+    border-radius: 10px 10px 3px 10px;
+    box-shadow: var(--shadow-soft);
+  }
+  .row.agent .bubble {
+    background: var(--white);
+    border: 1px solid var(--paper-line);
+    border-top: none;
+    border-radius: 3px 10px 10px 10px;
+    box-shadow: var(--shadow-lift);
+  }
+  /* perforated-edge motif: the "tear-off docket" signature detail */
+  .row.agent .bubble::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 0; right: 0;
+    height: 5px;
+    background-image: radial-gradient(circle at 7px 0, var(--paper) 3px, transparent 3.5px);
+    background-size: 14px 5px;
+    background-repeat: repeat-x;
+  }
+  .row.agent .bubble.escalated {
+    border-left: 3px solid var(--stamp);
+    padding-left: 14px;
+  }
+
+  .bubble .meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .row.customer .bubble .meta { color: #c2beb2; justify-content: flex-end; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+  }
+  .pill.ok { background: var(--cleared-wash); color: var(--cleared); }
+  .pill.warn { background: var(--stamp-wash); color: var(--stamp-deep); }
+
+  .input-bar {
+    border-top: 1px solid var(--paper-line);
+    padding: 16px 22px;
+    display: flex;
+    gap: 10px;
+    background: var(--paper-deep);
+  }
+  .input-bar input {
+    flex: 1;
+    border: 1px solid var(--paper-line);
+    background: var(--white);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .input-bar input:focus { border-color: var(--stamp); }
+  .input-bar button {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0 22px;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .input-bar button:hover:not(:disabled) { background: var(--stamp-deep); }
+  .input-bar button:disabled { background: #b7bec4; cursor: default; }
+
+  /* ---------- TRACE RAIL ---------- */
+  .trace-pane {
+    background: radial-gradient(ellipse 900px 500px at 100% 0%, #1c2440 0%, var(--rail) 55%);
+    border-left: 1px solid var(--rail-line);
+    padding: 24px 20px;
+    overflow-y: auto;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .trace-pane .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rail-text);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .trace-pane .eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rail-line);
+  }
+  .eyebrow .pulse {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--stamp);
+    animation: dotPulse 1.1s ease-in-out infinite;
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
+
+  @keyframes stampIn {
+    from { opacity: 0; transform: scale(1.04) translateY(-4px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 17px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--stamp) 0%, var(--rail-line) 12%, var(--rail-line) 88%, transparent 100%);
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    padding: 11px 10px 11px 0;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    animation: stampIn 0.34s ease-out backwards;
+    transition: background 0.15s;
+  }
+  .stage:hover { background: rgba(255,255,255,0.02); }
+  .stage:nth-child(1) { animation-delay: 0.00s; }
+  .stage:nth-child(2) { animation-delay: 0.04s; }
+  .stage:nth-child(3) { animation-delay: 0.08s; }
+  .stage:nth-child(4) { animation-delay: 0.12s; }
+  .stage:nth-child(5) { animation-delay: 0.16s; }
+  .stage:nth-child(6) { animation-delay: 0.20s; }
+
+  .stage .num {
+    position: relative;
+    z-index: 1;
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    background: var(--rail-card);
+    border: 1px solid #3a4363;
+    display: grid;
+    place-items: center;
+    color: var(--stamp);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .stage .num svg { width: 16px; height: 16px; }
+
+  .stage .label {
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--rail-text);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    padding-top: 4px;
+  }
+  .stage .value {
+    font-size: 13px;
+    color: #e7e9f0;
+    line-height: 1.55;
+    word-break: break-word;
+  }
+  .stage .value .dim { color: var(--rail-text); }
+  .stage .value .good { color: #4fae86; }
+  .stage .value .warn { color: #e0666c; }
+
+  .doc-line {
+    font-size: 11.5px;
+    color: #c7cbdb;
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .doc-line .score { color: var(--rail-text); flex-shrink: 0; }
+
+  .trace-empty {
+    color: var(--rail-text);
+    font-size: 12px;
+    line-height: 1.75;
+    padding-top: 4px;
+  }
+
+  .typing-dots { display: inline-flex; gap: 4px; align-items: center; padding: 4px 0; }
+  .typing-dots span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--ink-soft);
+    animation: typingBounce 1.1s ease-in-out infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-thumb { background: #bcc4c9; border-radius: 4px; }
+  .trace-pane::-webkit-scrollbar-thumb { background: #2c3552; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; grid-template-rows: 1fr 260px; height: calc(100vh - 60px); }
+    .trace-pane { border-left: none; border-top: 1px solid var(--rail-line); }
+    .bubble { max-width: 84%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage, .row, .seal, .eyebrow .pulse, .typing-dots span {
+      animation: none !important;
+    }
+    .sample-chip, .input-bar button, .status-dot { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="seal"></div>
+  <h1>Agentic Customer Support System</h1>
+  <div class="sub">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="statusText">connecting…</span>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="chat-pane">
+    <div class="messages" id="messages">
+      <div class="empty-state" id="emptyState">
+        <div class="eyebrow">Live demo — manifest open</div>
+        <h2>Send a query to see the full pipeline run</h2>
+        <p>Every field in the trace panel on the right comes from a real API response — retrieval, order lookup, confidence scoring, and escalation are all actually executing, not simulated.</p>
+        <div class="preview-strip" id="previewStrip"></div>
+        <div class="chip-row">
+          <span class="sample-chip" data-msg="My package is delayed, can I get a refund? My order ID is ORD10007">Delayed refund, ORD10007</span>
+          <span class="sample-chip" data-msg="मेरा पैकेज देर हो गया है, क्या मुझे रिफंड मिल सकता है? मेरा ऑर्डर ORD10007 है">Same, in Hindi</span>
+          <span class="sample-chip" data-msg="cancel my order ORD99999">Nonexistent order</span>
+          <span class="sample-chip" data-msg="hello">Ungrounded greeting</span>
+        </div>
+      </div>
+    </div>
+    <div class="input-bar">
+      <input type="text" id="messageInput" placeholder="Type a customer message…" autocomplete="off">
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <div class="trace-pane">
+    <div class="eyebrow"><span>Agent pipeline trace</span><span class="pulse" id="pulseDot" style="display:none"></span></div>
+    <div id="traceContent">
+      <div class="trace-empty">Waiting for the first request. Each stage below lights up with the real value the running system produced for it.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:8000' : '';
+let sessionId = null;
+
+const messagesEl = document.getElementById('messages');
+const emptyState = document.getElementById('emptyState');
+const input = document.getElementById('messageInput');
+const sendBtn = document.getElementById('sendBtn');
+const traceContent = document.getElementById('traceContent');
+const statusDot = document.getElementById('statusDot');
+const statusText = document.getElementById('statusText');
+
+const STAGES = [
+  { key: 'language', label: 'Language + sentiment' },
+  { key: 'intent', label: 'Intent classification' },
+  { key: 'retrieval', label: 'Retrieval agent' },
+  { key: 'action', label: 'Action agent' },
+  { key: 'response', label: 'Response + confidence' },
+  { key: 'guardrails', label: 'Guardrails' },
+];
+
+// Hand-drawn line icons (24x24, stroke-based) - one per pipeline stage, chosen to be
+// functionally meaningful rather than decorative: speech bubble for language/sentiment,
+// tag for intent, magnifying glass for retrieval, package for the action agent (a
+// deliberate nod to this being a shipping/logistics support tool), shield-check for
+// confidence, and a chip for the model provider.
+const STAGE_ICONS = {
+  language: '<path d="M4 5.5C4 4.67 4.67 4 5.5 4h13c.83 0 1.5.67 1.5 1.5v8c0 .83-.67 1.5-1.5 1.5H9l-4 4v-4H5.5C4.67 14.5 4 13.83 4 13v-7.5z"/>',
+  intent: '<path d="M11 4H4v7l9.5 9.5a1.5 1.5 0 0 0 2.12 0l6.88-6.88a1.5 1.5 0 0 0 0-2.12L13 4z"/><circle cx="7.7" cy="7.7" r="1.2" fill="currentColor" stroke="none"/>',
+  retrieval: '<circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.3" y1="15.3" x2="21" y2="21"/>',
+  action: '<path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v9l9 5 9-5V8"/><line x1="12" y1="13" x2="12" y2="22"/>',
+  response: '<path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+  guardrails: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/><line x1="9" y1="17" x2="9" y2="21"/><line x1="15" y1="17" x2="15" y2="21"/><line x1="3" y1="9" x2="7" y2="9"/><line x1="3" y1="15" x2="7" y2="15"/><line x1="17" y1="9" x2="21" y2="9"/><line x1="17" y1="15" x2="21" y2="15"/>',
+};
+
+function iconSvg(key) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${STAGE_ICONS[key]}</svg>`;
+}
+
+// Dimmed preview of the pipeline, shown in the empty state before any request has run.
+document.getElementById('previewStrip').innerHTML = STAGES.map(
+  s => `<div class="pstage" title="${s.label}">${iconSvg(s.key)}</div>`
+).join('');
+
+async function checkHealth() {
+  try {
+    const res = await fetch(`${API_BASE}/api/health`);
+    const data = await res.json();
+    if (data.agent_graph_ready) {
+      statusDot.className = 'status-dot online';
+      statusText.textContent = 'connected';
+    } else {
+      statusDot.className = 'status-dot';
+      statusText.textContent = 'starting…';
+    }
+  } catch (e) {
+    statusDot.className = 'status-dot offline';
+    statusText.textContent = 'backend unreachable';
+  }
+}
+checkHealth();
+setInterval(checkHealth, 8000);
+
+function addMessage(role, text) {
+  emptyState.style.display = 'none';
+  const row = document.createElement('div');
+  row.className = `row ${role}`;
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar';
+  avatar.textContent = role === 'agent' ? 'A' : 'C';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = text;
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+  messagesEl.appendChild(row);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  return bubble;
+}
+
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+// Renders the small subset of markdown the LLM actually produces (bold, italic, line
+// breaks) as real HTML - safely, since it escapes the raw text FIRST via esc() before
+// any substitution runs, so this can never re-introduce functional HTML/script content
+// from the model's output or a prompt-injection attempt embedded in it. Order matters:
+// bold (**...**) must be converted before italic (*...*), otherwise the italic regex
+// would consume one asterisk from each bold pair and corrupt the pairing.
+function renderMarkdown(text) {
+  let html = esc(text);
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  html = html.replace(/\n/g, '<br>');
+  return html;
+}
+
+function renderTrace(data) {
+  const langLine = data.detected_language === 'en'
+    ? `<span class="dim">english</span> · sentiment: ${data.sentiment_label}`
+    : `<span class="good">${data.detected_language}</span> · sentiment: ${data.sentiment_label}`;
+
+  let retrievalHtml = '<span class="dim">no retrieval needed for this intent</span>';
+  if (data.retrieved_documents && data.retrieved_documents.length) {
+    retrievalHtml = data.retrieved_documents.slice(0, 3).map(d =>
+      `<div class="doc-line"><span>${esc(d.title)}</span><span class="score">${d.combined_score.toFixed(2)}</span></div>`
+    ).join('');
+  }
+
+  let actionHtml = '<span class="dim">no order referenced</span>';
+  if (data.action_result) {
+    actionHtml = `order <span class="good">${data.action_result.order_id}</span> — ${data.action_result.status}, refund eligible: ${data.action_result.refund_eligible}`;
+  } else if (data.escalation_reason === 'guardrails_validation_failed') {
+    actionHtml = '<span class="dim">n/a</span>';
+  }
+
+  const confClass = data.escalated ? 'warn' : 'good';
+  const escLine = data.escalated
+    ? `<span class="warn">escalated</span> — ${data.escalation_reason || 'low confidence'}`
+    : `<span class="good">not escalated</span>`;
+
+  traceContent.innerHTML = `
+    <div class="timeline">
+    <div class="stage"><div class="num">${iconSvg('language')}</div><div>
+      <div class="label">Language + sentiment</div>
+      <div class="value">${langLine}</div>
+    </div></div>
+    <div class="stage"><div class="num">${iconSvg('intent')}</div><div>
+      <div class="label">Intent classification</div>
+      <div class="value">${esc(data.intent)}</div>
+    </div></div>
+    <div class="stage"><div class="num">${iconSvg('retrieval')}</div><div>
+      <div class="label">Retrieval agent</div>
+      <div class="value">${retrievalHtml}</div>
+    </div></div>
+    <div class="stage"><div class="num">${iconSvg('action')}</div><div>
+      <div class="label">Action agent</div>
+      <div class="value">${actionHtml}</div>
+    </div></div>
+    <div class="stage"><div class="num">${iconSvg('response')}</div><div>
+      <div class="label">Confidence score</div>
+      <div class="value"><span class="${confClass}">${data.confidence_score.toFixed(2)}</span> · ${escLine}</div>
+    </div></div>
+    <div class="stage"><div class="num">${iconSvg('guardrails')}</div><div>
+      <div class="label">Provider / latency</div>
+      <div class="value">${esc(data.llm_provider)} · ${data.llm_latency_ms.toFixed(2)}ms</div>
+    </div></div>
+    </div>
+  `;
+}
+
+async function sendMessage(text) {
+  if (!text.trim()) return;
+  input.value = '';
+  sendBtn.disabled = true;
+  addMessage('customer', text);
+
+  const thinking = addMessage('agent', '');
+  thinking.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+  document.getElementById('pulseDot').style.display = 'inline-block';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/chat`, {
+      method: 'POST',
+      // X-API-Key: only needed when the backend has API_KEY set (demo/mentor-evaluation
+      // deployments) - optional_api_key (backend/core/security.py) ignores this header
+      // entirely when API_KEY is unset, so this is harmless against the default open config.
+      headers: { 'Content-Type': 'application/json', 'X-API-Key': 'demo-mentor-key-2026' },
+      body: JSON.stringify({ message: text, session_id: sessionId }),
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      thinking.textContent = `Error (${res.status}): ${err.message || err.detail || 'request failed'}`;
+      thinking.classList.add('escalated');
+      return;
+    }
+
+    const data = await res.json();
+    sessionId = data.session_id;
+
+    thinking.innerHTML = renderMarkdown(data.response_localized || data.response);
+    if (data.escalated) thinking.classList.add('escalated');
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.innerHTML = `
+      <span class="pill ${data.escalated ? 'warn' : 'ok'}">${data.escalated ? 'escalated' : 'confidence ' + data.confidence_score.toFixed(2)}</span>
+      <span>${esc(data.intent)}</span>
+    `;
+    thinking.appendChild(meta);
+
+    renderTrace(data);
+  } catch (e) {
+    thinking.textContent = `Couldn't reach the backend. Is the server running at ${API_BASE || window.location.origin}?`;
+    thinking.classList.add('escalated');
+  } finally {
+    document.getElementById('pulseDot').style.display = 'none';
+    sendBtn.disabled = false;
+    input.focus();
+  }
+}
+
+sendBtn.addEventListener('click', () => sendMessage(input.value));
+input.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(input.value); });
+document.querySelectorAll('.sample-chip').forEach(chip => {
+  chip.addEventListener('click', () => sendMessage(chip.dataset.msg));
+});
+</script>
+
+</body>
+</html>

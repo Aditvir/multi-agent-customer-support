@@ -1,0 +1,3 @@
+# Needed only to run the experiments and draw the report figures (not by the deployed app).
+-r ../requirements.txt
+matplotlib==3.11.2

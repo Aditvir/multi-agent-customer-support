@@ -1,0 +1,192 @@
+[
+  {
+    "category": "refund",
+    "title": "Refund processing timeline",
+    "content": "Once a returned item is picked up and reaches Amazon's fulfilment centre, refund processing begins within 13 days of successful pickup. If no refund update appears after 13 days, customers should contact Customer Service for further assistance."
+  },
+  {
+    "category": "refund",
+    "title": "Where refunds are sent",
+    "content": "For prepaid orders, the refund is credited back to the original payment method used at checkout. For Pay on Delivery orders, the refund is issued either to the customer's bank account via NEFT or as Amazon Pay balance, depending on what the customer selects."
+  },
+  {
+    "category": "refund",
+    "title": "Tracking a refund",
+    "content": "Refund status can be checked under Your Orders by selecting the returned item, or under Amazon Pay in the Transactions history. If a refund does not arrive within the stated timeframe despite the order showing as refunded, customers should contact their bank directly using the Refund Reference Number (RRN) shown in the Transactions history."
+  },
+  {
+    "category": "refund",
+    "title": "Refunds on EMI and Pay Later orders",
+    "content": "If no instalment has been paid yet on an Amazon Pay Later order, the total order value is credited back to the Pay Later limit on return. If an instalment was already paid, the amount is credited to the linked bank account and the credit limit is reinstated. For credit card EMI orders, any instalment already paid is refunded to the card and the loan is cancelled."
+  },
+  {
+    "category": "refund",
+    "title": "Shipping cost refunds",
+    "content": "For items that are Fulfilled by Amazon or Prime-eligible, return shipping costs of up to Rs. 100 are refunded. For seller-fulfilled orders, shipping charges are generally not refunded for remorse-based returns (for example, the item is unwanted rather than defective)."
+  },
+  {
+    "category": "delay",
+    "title": "Before contacting support",
+    "content": "If a package has not arrived by its estimated delivery date, customers are advised to wait 48 hours - most delayed packages arrive within this window, and Amazon typically sends a notification if a delay is expected. If there is no tracking update after 48 hours and no delivery notification has been received, customers should contact Customer Service."
+  },
+  {
+    "category": "delay",
+    "title": "Failed delivery attempts",
+    "content": "If a delivery attempt is made and fails, Amazon will automatically attempt delivery again on the following day. If a package is later marked undeliverable, it is returned to Amazon and a refund is automatically issued."
+  },
+  {
+    "category": "delay",
+    "title": "Guaranteed delivery refunds",
+    "content": "Certain delivery speeds and products carry a guaranteed delivery date shown at checkout. If Amazon does not attempt delivery by that date, the shipping fees paid for that order are refunded. This guarantee does not apply if the delay is caused by circumstances outside Amazon's control, such as a strike, natural disaster, or severe weather."
+  },
+  {
+    "category": "delay",
+    "title": "Guaranteed delivery eligibility conditions",
+    "content": "To qualify for a guaranteed-delivery shipping refund: the shipping option selected must match what was advertised on the product page, the order must be going to an eligible address, the order must be placed before the advertised order-within deadline, and payment must be successfully charged before that deadline."
+  },
+  {
+    "category": "delay",
+    "title": "How to request a delay-related refund",
+    "content": "Customers can go to Your Orders, select the delayed order, choose 'Problem with an order', then 'Shipping or delivery issues', then 'Shipment is late' to report the delay and request any applicable refund."
+  },
+  {
+    "category": "cancellation",
+    "title": "Cancelling seller-fulfilled orders",
+    "content": "For orders shipped directly by a third-party seller, customers can cancel free of charge within 30 minutes of placing the order via Your Orders > View order details > Cancel Item. After 30 minutes and until the order ships, customers can still request cancellation directly from the seller, who will process the cancellation and refund if payment was already made."
+  },
+  {
+    "category": "cancellation",
+    "title": "Cancelling Amazon-fulfilled orders",
+    "content": "For Fulfilled by Amazon (FBA) orders, items can be cancelled from Your Orders at any point before the order enters the shipping/dispatch process. Once an order has been dispatched, it can no longer be cancelled and must instead be returned after delivery under the standard return policy."
+  },
+  {
+    "category": "cancellation",
+    "title": "Combined shipments",
+    "content": "If multiple orders are combined into a single shipment with one shared tracking number, cancelling one item in that shipment will cancel the entire combined shipment, not just the selected item."
+  },
+  {
+    "category": "cancellation",
+    "title": "Partial cancellations",
+    "content": "If only part of a multi-item order is cancelled, the refund for the cancelled portion is issued once the remaining items in the order have been fulfilled, not immediately at the time of cancellation."
+  },
+  {
+    "category": "cancellation",
+    "title": "No cancellation charges",
+    "content": "Amazon does not charge customers for cancelled orders. Any amount authorised or charged at checkout for a subsequently cancelled order is released or refunded in full."
+  },
+  {
+    "category": "wrong_item",
+    "title": "Return and replacement window",
+    "content": "Most items can be returned for a refund or replacement within 30 days of delivery, provided they are in original, unused condition. The exact return window and whether replacement is offered varies by product category and is shown on the product detail page before purchase."
+  },
+  {
+    "category": "wrong_item",
+    "title": "Free replacement eligibility",
+    "content": "Items that are Fulfilled by Amazon, Prime-eligible, or specific seller-fulfilled listings are eligible for a free replacement through the Online Returns Centre if: the item is within its return window, the received item is defective or does not work properly, and the same item is back in stock with the same seller. If the exact item is not available from the same seller, only a refund can be issued, not a replacement."
+  },
+  {
+    "category": "wrong_item",
+    "title": "Reporting a wrong or missing item",
+    "content": "If the item received does not match what was ordered, or an item is missing from the package, the customer should initiate a return or report the issue within the applicable return window and provide the order ID and a description of the discrepancy, so Amazon or the seller can arrange a replacement, refund, or send the missing item separately."
+  },
+  {
+    "category": "wrong_item",
+    "title": "Damaged or defective devices",
+    "content": "Amazon Devices (such as e-readers, streaming devices, and smart speakers) carry a separate one-year limited warranty in addition to the standard replacement window. A defective device can be reported for repair or replacement under this warranty even after the standard replacement period has passed."
+  },
+  {
+    "category": "wrong_item",
+    "title": "A-to-Z Guarantee for third-party seller orders",
+    "content": "For orders sold and fulfilled by a third-party seller, the A-to-Z Guarantee covers both late delivery and item condition issues. If a return request is not authorised by the seller, or an authorised return does not result in the expected refund within seven days of the seller receiving it back, the customer can file an A-to-Z Guarantee claim directly with Amazon."
+  },
+  {
+    "category": "policy",
+    "title": "Checking return eligibility before purchase",
+    "content": "Return and replacement eligibility differs by product and seller, and should always be checked on the product detail page before ordering. Once an order is placed, the applicable return window for each item is also shown in the customer's Order History."
+  },
+  {
+    "category": "policy",
+    "title": "How long a return takes to process",
+    "content": "It can take up to 30 days for Amazon to receive a returned item and determine refund eligibility, though most refunds are processed well before that under the standard refund-timeline policy. In some cases Amazon may request additional information before completing the return."
+  },
+  {
+    "category": "policy",
+    "title": "Excessive returns and cancellations",
+    "content": "Amazon does not offer unlimited or automatically-free returns. Accounts with an unusually high pattern of returns, cancellations, or refused deliveries may be charged a return processing fee, or have their account access suspended, blocked, or terminated."
+  },
+  {
+    "category": "policy",
+    "title": "International customer orders",
+    "content": "Products purchased by international customers are generally not eligible for a physical return. International customers can still request a refund by contacting Customer Service within 5 business days of the delivery date or estimated delivery date."
+  },
+  {
+    "category": "policy",
+    "title": "Non-returnable categories",
+    "content": "Certain categories are excluded from standard returns regardless of condition - for example, items purchased through Amazon Pharmacy are not returnable or refundable. Gift cards, once purchased, cannot be cancelled or returned due to regulatory restrictions."
+  },
+  {
+    "category": "policy",
+    "title": "Returning a gift",
+    "content": "If a gift sender included a gift receipt, the recipient can exchange an eligible gift item for an Amazon Pay Gift Card instead of a refund to the original purchaser's payment method."
+  },
+  {
+    "category": "policy",
+    "title": "Contacting customer service",
+    "content": "Customer Service can be reached through the Contact Us page via live chat, or by requesting a phone callback: customers choose their preferred language and share their phone number, and a Customer Service associate calls back to help with the issue, rather than the customer waiting on hold."
+  },
+  {
+    "category": "policy",
+    "title": "Language support",
+    "content": "Amazon.in help content and customer service support multiple Indian languages. Customers can select their preferred language from the language switcher on the Amazon.in website, and request a callback in that language through the Contact Us page."
+  },
+  {
+    "category": "policy",
+    "title": "Support availability",
+    "content": "Amazon Customer Service is available every day, with round-the-clock phone callback support for account, order, and payment issues. Response times for email and chat can vary by query type and volume."
+  },
+  {
+    "category": "policy",
+    "title": "Getting a GST invoice",
+    "content": "Items sold by Amazon or a participating seller that display 'GST invoice' on the product detail page come with a downloadable invoice. The invoice becomes available around 24 hours after the order ships and can be downloaded from Your Orders by selecting Invoice next to the relevant order."
+  },
+  {
+    "category": "policy",
+    "title": "Prime membership and returns",
+    "content": "Prime membership affects shipping speed and cost, not the return window for most products - return eligibility and the length of the return window are determined by product category and seller, not by membership tier. Prime membership itself can be viewed, managed, or cancelled from the Manage Prime section of the customer's account."
+  },
+  {
+    "category": "policy",
+    "title": "Escalating an unresolved complaint",
+    "content": "If an issue is not resolved through the standard Contact Us channel, customers can request that their case be escalated to a senior representative or ask for a callback specifically about the unresolved case, referencing the original case number so the escalation has full context of prior interactions."
+  },
+  {
+    "category": "cancellation",
+    "title": "Cash on Delivery (COD) order cancellations and refunds",
+    "content": "Cash on Delivery (COD) orders can be cancelled free of charge any time before the order is shipped, the same as prepaid orders. If a COD order is cancelled after dispatch but before delivery, no refund is owed since no payment was collected - the delivery is simply refused or returned to the courier. For a COD order refused or returned after delivery, any refund due (for example, a partial refund on a damaged item) is credited to the customer's bank account or Amazon Pay balance within the standard refund timeline, since no original payment card exists to refund to."
+  },
+  {
+    "category": "policy",
+    "title": "Gift card and Amazon Pay balance refunds",
+    "content": "Amounts refunded for orders paid partly or fully using a gift card or Amazon Pay balance are credited back to the Amazon Pay balance, not to the original payment card - gift card value is non-transferable to a bank account or card. Amazon Pay balance refunds are typically instant and complete within a few hours of a refund being processed. Customers can check available Amazon Pay balance and a full credit history in the Amazon Pay section of their account."
+  },
+  {
+    "category": "policy",
+    "title": "Price protection and price-match requests",
+    "content": "Amazon does not offer price matching against other retailers or marketplaces. For products sold and fulfilled by Amazon, a one-time price-drop refund may be available if the price falls within 7 days of delivery - customers can check eligibility and request this adjustment from the order details page; the refund, if approved, is issued to the original payment method. Price protection does not apply to items sold by third-party sellers, deal or lightning-deal pricing, or orders placed during a sale event already reflecting the lowest listed price."
+  },
+  {
+    "category": "cancellation",
+    "title": "Modifying an order before it ships",
+    "content": "Amazon does not support directly editing an order's shipping address, item, size, or color after it is placed - the only way to change any of these is to cancel the order, if it has not yet shipped, and place a new one with the correct details. Orders can be cancelled free of charge from the Your Orders page any time before the 'Shipped' status appears; once an order has shipped, it can no longer be modified or cancelled, and must instead go through the standard return process after delivery."
+  },
+  {
+    "category": "delay",
+    "title": "Package shows delivered but was not received",
+    "content": "If tracking shows a package as delivered but the customer has not received it, Amazon recommends first checking around the delivery location, with neighbours, or with other household members, and waiting up to 48 hours since some carriers mark a package delivered shortly before the final drop-off. If the package still cannot be located after 48 hours, customers should contact Customer Service to report a missing delivery - this is treated as a distinct case from a delayed-but-in-transit order, since the carrier's own tracking record already shows delivery as complete, and is investigated separately for a replacement or refund."
+  },
+  {
+    "category": "policy",
+    "title": "Extended warranty and protection plans",
+    "content": "Extended warranty and protection plans purchased alongside an eligible product, typically electronics and large appliances, are activated automatically after the manufacturer's standard warranty period ends. Claims under an active protection plan are filed directly with the plan provider named at the time of purchase, not through Amazon's standard return or refund flow, and typically require the original invoice and the device's serial number. Protection plans are non-transferable and are refundable only within the plan's own cancellation window, separate from the product's own return policy."
+  }
+]

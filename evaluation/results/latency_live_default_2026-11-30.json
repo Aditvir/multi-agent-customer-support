@@ -1,0 +1,49 @@
+{
+  "label": "default",
+  "cases": {
+    "English": {
+      "n_clean": 10,
+      "n_fallback_discarded": 0,
+      "sample_reply": "I’m really sorry you’ve had to wait for your earbuds – I understand how frustrating a delayed delivery can be.\n\nYour order **ORD10007** is marked as delayed and is eligible for a refund. To request the refund:\n\n1. Go to **Your Orders** on the site/app.  \n2. Locate order **ORD10007** and select **“Problem with an order.”**  \n3. Choose **“Shipping or delivery issues.”**  \n4. Pick **“Shipment is late”** and follow the prompts to request a refund.\n\nSince no refund has been processed yet, completing these steps will start the refund for you. If you’d prefer I initiate the request on your behalf, just let me know and I’ll take care of it.",
+      "mean": 1.9,
+      "p50": 1.33,
+      "p95": 4.88,
+      "max": 4.88,
+      "over_3s": 1,
+      "llm_mean": 1.8,
+      "raw": [
+        0.94,
+        0.99,
+        1.07,
+        1.23,
+        1.32,
+        1.35,
+        1.7,
+        2.66,
+        2.89,
+        4.88
+      ]
+    },
+    "Hindi": {
+      "n_clean": 8,
+      "n_fallback_discarded": 0,
+      "sample_reply": "आपकी पैकेज में देरी के कारण हुई असुविधा के लिए बहुत खेद है।  \n\nआपका ऑर्डर **ORD10007** अभी भी देरी में है और रिफ़ंड के लिये आप योग्य हैं। रिफ़ंड पाने के लिये कृपया निम्नलिखित कदम उठाएँ:\n\n1. **Your Orders** (मेरे आदेश) पर जाएँ।  \n2. देरी वाले ऑर्डर (**ORD10007**) को चुनें।  \n3. “Problem with an order” (ऑर्डर में समस्या) चुनें।  \n4. “Shipping or delivery issues” (शिपिंग या डिलीवरी की समस्या) चुनें।  \n5. “Shipment is late” (शिपमेंट देर हो रहा है) चुनें और अपनी देरी की रिपोर्ट के साथ रिफ़ंड का अनुरोध जमा करें।\n\nयदि आप इन चरणों में कोई कठिनाई महसूस करते हैं या और सहायता चाहते हैं, तो कृपया हमें बताएँ, हम आगे की सहायता करेंगे। धन्यवाद।",
+      "mean": 3.66,
+      "p50": 3.21,
+      "p95": 7.1,
+      "max": 7.1,
+      "over_3s": 7,
+      "llm_mean": 1.35,
+      "raw": [
+        2.95,
+        3.07,
+        3.09,
+        3.18,
+        3.23,
+        3.31,
+        3.34,
+        7.1
+      ]
+    }
+  }
+}
