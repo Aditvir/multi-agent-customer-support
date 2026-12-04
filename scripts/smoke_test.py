@@ -84,7 +84,7 @@ def main() -> int:
     r.check("  classified as a refund, not escalated", body.get("intent") == "refund" and body.get("escalated") is False,
             f"intent={body.get('intent')} confidence={body.get('confidence_score')}")
     if args.live_llm:
-        r.check(f"  response time under 3 s (PR-1)", secs < 3.0, f"{secs:.2f}s")
+        r.check("  response time under 3 s (PR-1)", secs < 3.0, f"{secs:.2f}s")
     else:
         r.record(f"  response time {secs:.2f}s (not judged without --live-llm)", "INFO")
     r.check("  response carries a request id header", bool(resp.headers.get("x-request-id")))

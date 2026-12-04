@@ -285,7 +285,7 @@ def render(rows: list[dict], cov: dict, exit_code: int, tail: str) -> str:
       "(re-run it to refresh; nothing here is hand-edited).\n")
     verdict = "**ALL PASSING**" if exit_code == 0 and failed == 0 else f"**{failed} FAILING**"
     w("## 1. Summary\n")
-    w(f"| Result | Test functions | Executed cases (incl. parametrised) |\n|---|---|---|")
+    w("| Result | Test functions | Executed cases (incl. parametrised) |\n|---|---|---|")
     w(f"| {verdict} | {len(rows)} | {total_cases} |")
     w(f"\n- Executed cases: passed **{passed}** | failed **{failed}** | skipped **{skipped}** "
       f"(a parametrised test counts once per case) | run time {seconds:.1f}s (sum of test times)")
